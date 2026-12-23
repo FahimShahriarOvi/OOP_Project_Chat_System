@@ -176,25 +176,28 @@ alice: hi all!
 
 This application does not expose an HTTP API. Its interface is a custom protocol built on Java object serialization over TCP sockets.
 
-### Network Configuration
+## Network Configuration
 
 | Setting | Value |
+|---------|-------|
 | Protocol | TCP |
 | Server Port | 22223 |
 | Client Target | 127.0.0.1 (localhost) |
-| Serialization | `ObjectInputStream` / `ObjectOutputStream` |
+| Serialization | ObjectInputStream / ObjectOutputStream |
 
-### Protocol Flow
+## Protocol Flow
+
+### Authentication Phase
 
 Authentication phase (repeats until successful):
 
 | Step | Direction | Type | Content |
+|------|-----------|------|---------|
 | 1 | Client → Server | Authentication request | Registration or login selection |
 | 2 | Client → Server | Credentials | Username and password |
 | 3 | Server → Client | Authentication response | Success or failure |
 | 4 | Client ↔ Server | Chat | Messages after successful authentication |
 
-The protocol table is a high-level overview; exact serialized object types and message ordering should be checked against the source code.
 
 ## Security Note
 
